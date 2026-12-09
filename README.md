@@ -24,6 +24,8 @@ Videos are processed locally in your browser. Supported video and audio codecs d
 | Opacity (alpha) | Shift + Up / Down (5% increments) |
 | Toggle audio | M |
 | Toggle looping | L |
+| Reverse playback / return to forward | B |
+| Mirror (ping-pong) playback / return to forward | P |
 | Set loop in / out | J / K |
 | Reset loop | X |
 | Move layer backward / forward | [ / ] or Page Down / Page Up (Shift: send to back / bring to front) |
@@ -43,13 +45,19 @@ Most controls apply to the selected video. Volume and opacity can also be adjust
 
 ## Sessions
 
-Press S to download a JSON session and O to restore it. Sessions store file references, layer order, position, dimensions, scale, rotation, playback position and state, volume, mute state, opacity, playback rate and loop points. Video files are not embedded in the JSON.
+Press S to download a JSON session and O to restore it. Sessions store file references, layer order, position, dimensions, scale, rotation, playback position and state, volume, mute state, opacity, playback rate, loop points, playback mode and direction. Video files are not embedded in the JSON.
 
 When restoring a session, you may need to select the original video files or their containing folder to grant the browser access.
 
 ## Custom loops
 
 Pause or seek to the desired start and press J. Seek to the desired end and press K. The end must be later than the start. Press L to enable or disable looping without losing the markers, or X to restore full-length looping. Loop timing is subject to browser decoding and seeking precision.
+
+## Playback modes
+
+Use B to switch the selected video between forward and reverse playback. Use P to switch between forward and Mirror (ping-pong) playback, alternating forward and backward at the loop boundaries. With looping disabled, reverse stops at the beginning and Mirror stops after one forward-and-back pass. The Reverse and Mirror buttons in the bottom controls also select these modes. Each video has its own mode.
+
+Forward playback uses the native media element and retains audio. Reverse playback uses timed seeks (up to 30 updates per second), so the backward leg is silent and may be less smooth or more CPU-intensive, depending on the video encoding and browser. Modes are saved in sessions; older sessions default to forward playback.
 
 ## Configuration
 
